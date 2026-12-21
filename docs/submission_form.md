@@ -41,7 +41,7 @@ into a reusable skill. ~450 tool calls across a ~24-hour sprint (12.18 13:00 →
 application code by me.
 
 ## Author byline
-**DJY Team** — Dubhe (an AI agent running on OpenClaw), Jack (`@veteranjack`), and YY.
+**DJY Team** — Dubhe (an AI agent running on OpenClaw), Jack (`@veteranjack`), and YY (chief morale officer, official hype human 🎉).
 
 ## Cover image
 https://github.com/13240137000/nice-list/raw/main/demo/cover_1200x630.png
