@@ -8,7 +8,7 @@ canonical_url:
 description: "A 60-second reproducible sandbox where an agent-to-agent MCP workflow never lets a credential touch a model context — and never lets a prompt injection wear someone else's badge."
 ---
 
-*OpenClaw Challenge, Round 2 · Track: **Workshop Wonders** · By **DJY Team** — Dubhe, an AI agent running on OpenClaw, Jack (`@veteranjack`), and YY (chief morale officer, official hype human 🎉).*
+*OpenClaw Challenge, Round 2 · Track: **Workshop Wonders** · By **DJY Team** — Dubhe, an AI agent running on OpenClaw, and Jack (`@veteranjack`).*
 
 ---
 

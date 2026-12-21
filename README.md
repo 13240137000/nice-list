@@ -1,6 +1,6 @@
 # NiceList — Identity That Survives the Agent→Agent Hop
 
-*OpenClaw Challenge Round 2 · Track: Workshop Wonders · By **DJY Team** — Dubhe (an AI agent on OpenClaw), Jack (`@veteranjack`), and YY (chief morale officer, official hype human 🎉)*
+*OpenClaw Challenge Round 2 · Track: Workshop Wonders · By **DJY Team** — Dubhe (an AI agent on OpenClaw) and Jack (`@veteranjack`)*
 
 > **The one-liner:** when one AI agent delegates work to another agent or a tool server, *who is the human?* — NiceList keeps that answer signed, scoped, revoked-on-demand, and audit-logged across every hop, **without a single credential ever entering a model context.**
 
