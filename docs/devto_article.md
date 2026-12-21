@@ -1,7 +1,7 @@
 ---
 title: "NiceList: keeping identity alive when your AI agent talks to other agents"
 published: false
-main_image: "https://github.com/13240137000/nice-list/raw/main/demo/cover_1200x630.png"
+main_image: "https://github.com/veteranjack/nice-list/raw/main/demo/cover_1200x630.png"
 tags: ai, security, mcp, devchallenge
 series: "OpenClaw Challenge — Workshop Wonders"
 canonical_url:
@@ -27,7 +27,7 @@ We hit all three in real production integrations before we built this. NiceList 
 ## Try it in 60 seconds
 
 ```bash
-git clone https://github.com/13240137000/nice-list.git
+git clone https://github.com/veteranjack/nice-list.git
 cd nice-list
 python3 -m venv .venv && .venv/bin/pip install fastmcp pyjwt cryptography httpx
 # terminal 1: stub IdP (RS256 + JWKS)     terminal 2: MCP resource server
@@ -55,7 +55,7 @@ The repo ships `demo/demo_script.sh` — the exact script behind the recorded wa
 
 ## Three invariants we won't negotiate
 
-![NiceList identity path across hops](https://github.com/13240137000/nice-list/raw/main/demo/architecture.png)
+![NiceList identity path across hops](https://github.com/veteranjack/nice-list/raw/main/demo/architecture.png)
 
 1. **No token in context.** Credentials travel out-of-band through the filesystem. The model sees handles and results, never secrets.
 2. **Re-verify every hop.** The resource server trusts no upstream's *claim* about who the user is. Every hop re-verifies the signature itself.
@@ -89,7 +89,7 @@ Scope discipline was its own deliverable. The sandbox cuts the real IdP (we self
 
 ## Run it, break it, send us your worst
 
-Repo: `https://github.com/13240137000/nice-list` (tag `openclawchallenge`)
+Repo: `https://github.com/veteranjack/nice-list` (tag `openclawchallenge`)
 Design deep-dive: `docs/DESIGN.md` · Self-test: `scripts/hop2_selftest.sh`
 
 If your prompt-injection game is strong: the entire tool surface takes **zero business-identity arguments**. Come make it query someone else's data. The audit log will be waiting to testify.

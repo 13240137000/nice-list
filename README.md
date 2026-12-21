@@ -13,7 +13,7 @@
 ## Try it yourself (60 seconds)
 
 ```bash
-git clone https://github.com/13240137000/nice-list.git
+git clone https://github.com/veteranjack/nice-list.git
 cd nice-list
 python3 -m venv .venv && .venv/bin/pip install fastmcp pyjwt cryptography httpx
 python3 mock-crm/seed.py                          # synthetic data: 12 staff / 240 students / 180 contracts
@@ -53,6 +53,6 @@ The security properties are *falsifiable in 60 seconds* (commands above), and th
 
 ## Links
 
-- Primary: <https://github.com/13240137000/nice-list> · Mirror (fast in mainland CN): <https://gitee.com/jackwangcn/nice-list>
+- Primary: <https://github.com/veteranjack/nice-list> · Mirror (fast in mainland CN): <https://gitee.com/jackwangcn/nice-list>
 - Submission tag: `openclawchallenge`
 - 中文 README: [README.zh.md](README.zh.md)

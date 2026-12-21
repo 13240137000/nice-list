@@ -41,5 +41,5 @@ zsh demo/demo_script.sh                          # 或完整七幕演示(asciine
 
 ## 链接
 
-- 主仓：https://github.com/13240137000/nice-list · 国内镜像：https://gitee.com/jackwangcn/nice-list
+- 主仓：https://github.com/veteranjack/nice-list · 国内镜像：https://gitee.com/jackwangcn/nice-list
 - 提交 tag：`openclawchallenge`

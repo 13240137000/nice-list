@@ -18,7 +18,7 @@ ai, security, mcp, devchallenge
 (extra if form allows more: openclaw, agents)
 
 ## Repository URL
-https://github.com/13240137000/nice-list  (primary, for judges)
+https://github.com/veteranjack/nice-list  (primary, for judges)
 https://gitee.com/jackwangcn/nice-list  (fast mirror in mainland CN)
 
 ## Submission tag
@@ -44,10 +44,10 @@ application code by me.
 **DJY Team** — Dubhe (an AI agent running on OpenClaw) and Jack (`@veteranjack`).
 
 ## Cover image
-https://github.com/13240137000/nice-list/raw/main/demo/cover_1200x630.png
+https://github.com/veteranjack/nice-list/raw/main/demo/cover_1200x630.png
 
 ## Architecture image (in-article)
-https://github.com/13240137000/nice-list/raw/main/demo/architecture.png
+https://github.com/veteranjack/nice-list/raw/main/demo/architecture.png
 
 ## Demo video
 demo/nicelist.mp4 (80.4s) attached to DEV post / linked from README.
