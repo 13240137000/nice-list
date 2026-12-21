@@ -57,14 +57,6 @@ The repo ships `demo/demo_script.sh` — the exact script behind the recorded wa
 
 ![NiceList identity path across hops](https://github.com/13240137000/nice-list/raw/main/demo/architecture.png)
 
-```
-IdP ──RS256 ticket──▶ main ──file handle (path, not token)──▶ core ──Bearer──▶ MCP RS
-                                                                                │ JWKS verify-offline
-                                                                                │ sub → live CRM lookup
-                                                                                ▼
-                                                                          audit.jsonl
-```
-
 1. **No token in context.** Credentials travel out-of-band through the filesystem. The model sees handles and results, never secrets.
 2. **Re-verify every hop.** The resource server trusts no upstream's *claim* about who the user is. Every hop re-verifies the signature itself.
 3. **Authz is late-bound.** Roles live in the CRM, not in the JWT. Granting takes effect instantly; revoking leaves no stale-permission window.
