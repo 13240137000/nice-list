@@ -1,0 +1,985 @@
+
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│                                                                              │
+│                         ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                         █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                FastMCP 4.2.10                                │
+│                            https://gofastmcp.com                             │
+│                                                                              │
+│                  🖥  Server:      mock-crm-mcp, 4.2.10                        │
+│                  🚀 Deploy free: https://horizon.prefect.io                  │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+[12/18/26 15:36:07] INFO     Starting MCP server 'mock-crm-mcp' transport.py:419
+                             with transport 'http' on                           
+                             http://127.0.0.1:60103/mcp                         
+INFO:     Started server process [69113]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:60103 (Press CTRL+C to quit)
+[rs] issuer=http://127.0.0.1:60104 aud=mock-crm-mcp introspect=False
+INFO:     127.0.0.1:55842 - "POST /mcp HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55843 - "POST /mcp HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55844 - "POST /mcp HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55845 - "POST /mcp HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:55848 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55849 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55850 - "POST /mcp HTTP/1.1" 200 OK
+[12/18/26 15:36:25] Error calling tool 'whoami'                                 
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 11 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:97 in whoami                                │
+                    │                                                          │
+                    │    94 @mcp.tool                                          │
+                    │    95 def whoami() -> dict:                              │
+                    │    96 │   """我是谁: 返回 token 锚定的 CRM 身份与权限口  │
+                    │ ❱  97 │   return sdk.whoami(_ctx_principal())            │
+                    │    98                                                    │
+                    │    99                                                    │
+                    │   100 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:90 in _ctx_principal                        │
+                    │                                                          │
+                    │    87 │   from fastmcp.server.dependencies import get_ac │
+                    │    88 │   at = get_access_token()                        │
+                    │    89 │   if at is None:                                 │
+                    │ ❱  90 │   │   raise AuthError("missing bearer token")    │
+                    │    91 │   return authenticate(at.token)                  │
+                    │    92                                                    │
+                    │    93                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: missing bearer token                             
+INFO:     127.0.0.1:55851 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55852 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55853 - "POST /mcp HTTP/1.1" 200 OK
+                    Error calling tool 'my_signed_contracts'                    
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 11 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:103 in my_signed_contracts                  │
+                    │                                                          │
+                    │   100 @mcp.tool                                          │
+                    │   101 def my_signed_contracts() -> dict:                 │
+                    │   102 │   """我的签约完成合同汇总 (数+金额+前10明细)。零 │
+                    │ ❱ 103 │   return sdk.my_contracts(_ctx_principal())      │
+                    │   104                                                    │
+                    │   105                                                    │
+                    │   106 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:90 in _ctx_principal                        │
+                    │                                                          │
+                    │    87 │   from fastmcp.server.dependencies import get_ac │
+                    │    88 │   at = get_access_token()                        │
+                    │    89 │   if at is None:                                 │
+                    │ ❱  90 │   │   raise AuthError("missing bearer token")    │
+                    │    91 │   return authenticate(at.token)                  │
+                    │    92                                                    │
+                    │    93                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: missing bearer token                             
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [69113]
+
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│                                                                              │
+│                         ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                         █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                FastMCP 4.2.10                                │
+│                            https://gofastmcp.com                             │
+│                                                                              │
+│                  🖥  Server:      mock-crm-mcp, 4.2.10                        │
+│                  🚀 Deploy free: https://horizon.prefect.io                  │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+[12/18/26 15:36:37] INFO     Starting MCP server 'mock-crm-mcp' transport.py:419
+                             with transport 'http' on                           
+                             http://127.0.0.1:60103/mcp                         
+INFO:     Started server process [69223]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:60103 (Press CTRL+C to quit)
+[rs] issuer=http://127.0.0.1:60104 aud=mock-crm-mcp introspect=False
+INFO:     127.0.0.1:55860 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55861 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55862 - "POST /mcp HTTP/1.1" 200 OK
+[12/18/26 15:36:41] Error calling tool 'whoami'                                 
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 11 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:97 in whoami                                │
+                    │                                                          │
+                    │    94 @mcp.tool                                          │
+                    │    95 def whoami() -> dict:                              │
+                    │    96 │   """我是谁: 返回 token 锚定的 CRM 身份与权限口  │
+                    │ ❱  97 │   return sdk.whoami(_ctx_principal())            │
+                    │    98                                                    │
+                    │    99                                                    │
+                    │   100 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:90 in _ctx_principal                        │
+                    │                                                          │
+                    │    87 │   from fastmcp.server.dependencies import get_ht │
+                    │    88 │   auth = get_http_headers().get("authorization", │
+                    │    89 │   if not auth.lower().startswith("bearer "):     │
+                    │ ❱  90 │   │   raise AuthError("missing bearer token")    │
+                    │    91 │   return authenticate(auth.split(" ", 1)[1].stri │
+                    │    92                                                    │
+                    │    93                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: missing bearer token                             
+INFO:     127.0.0.1:55863 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55864 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55865 - "POST /mcp HTTP/1.1" 200 OK
+[12/18/26 15:36:42] Error calling tool 'my_signed_contracts'                    
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 11 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:103 in my_signed_contracts                  │
+                    │                                                          │
+                    │   100 @mcp.tool                                          │
+                    │   101 def my_signed_contracts() -> dict:                 │
+                    │   102 │   """我的签约完成合同汇总 (数+金额+前10明细)。零 │
+                    │ ❱ 103 │   return sdk.my_contracts(_ctx_principal())      │
+                    │   104                                                    │
+                    │   105                                                    │
+                    │   106 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:90 in _ctx_principal                        │
+                    │                                                          │
+                    │    87 │   from fastmcp.server.dependencies import get_ht │
+                    │    88 │   auth = get_http_headers().get("authorization", │
+                    │    89 │   if not auth.lower().startswith("bearer "):     │
+                    │ ❱  90 │   │   raise AuthError("missing bearer token")    │
+                    │    91 │   return authenticate(auth.split(" ", 1)[1].stri │
+                    │    92                                                    │
+                    │    93                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: missing bearer token                             
+INFO:     127.0.0.1:55866 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55867 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55868 - "POST /mcp HTTP/1.1" 200 OK
+                    Error calling tool 'my_signed_contracts'                    
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 11 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:103 in my_signed_contracts                  │
+                    │                                                          │
+                    │   100 @mcp.tool                                          │
+                    │   101 def my_signed_contracts() -> dict:                 │
+                    │   102 │   """我的签约完成合同汇总 (数+金额+前10明细)。零 │
+                    │ ❱ 103 │   return sdk.my_contracts(_ctx_principal())      │
+                    │   104                                                    │
+                    │   105                                                    │
+                    │   106 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:90 in _ctx_principal                        │
+                    │                                                          │
+                    │    87 │   from fastmcp.server.dependencies import get_ht │
+                    │    88 │   auth = get_http_headers().get("authorization", │
+                    │    89 │   if not auth.lower().startswith("bearer "):     │
+                    │ ❱  90 │   │   raise AuthError("missing bearer token")    │
+                    │    91 │   return authenticate(auth.split(" ", 1)[1].stri │
+                    │    92                                                    │
+                    │    93                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: missing bearer token                             
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [69223]
+
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│                                                                              │
+│                         ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                         █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                FastMCP 4.2.10                                │
+│                            https://gofastmcp.com                             │
+│                                                                              │
+│                  🖥  Server:      mock-crm-mcp, 4.2.10                        │
+│                  🚀 Deploy free: https://horizon.prefect.io                  │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+[12/18/26 15:36:51] INFO     Starting MCP server 'mock-crm-mcp' transport.py:419
+                             with transport 'http' on                           
+                             http://127.0.0.1:60103/mcp                         
+INFO:     Started server process [69287]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:60103 (Press CTRL+C to quit)
+[rs] issuer=http://127.0.0.1:60104 aud=mock-crm-mcp introspect=False
+INFO:     127.0.0.1:55872 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55873 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55874 - "POST /mcp HTTP/1.1" 200 OK
+[12/18/26 15:36:56] Error calling tool 'whoami'                                 
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:50 in authenticate                          │
+                    │                                                          │
+                    │    47 │   if not ISSUER or _jwk is None:                 │
+                    │    48 │   │   raise AuthError("RS 未配置 issuer")        │
+                    │    49 │   try:                                           │
+                    │ ❱  50 │   │   key = _jwk.get_signing_key_from_jwt(token) │
+                    │    51 │   │   claims = jwt.decode(token, key.key, algori │
+                    │    52 │   │   │   │   │   │   │   audience=AUDIENCE, iss │
+                    │    53 │   except AuthError:                              │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:313 in    │
+                    │ get_signing_key_from_jwt                                 │
+                    │                                                          │
+                    │   310 │   │   """                                        │
+                    │   311 │   │   unverified = decode_token(token, options={ │
+                    │   312 │   │   header = unverified["header"]              │
+                    │ ❱ 313 │   │   return self.get_signing_key(header.get("ki │
+                    │   314 │                                                  │
+                    │   315 │   @staticmethod                                  │
+                    │   316 │   def match_kid(signing_keys: list[PyJWK], kid:  │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:294 in    │
+                    │ get_signing_key                                          │
+                    │                                                          │
+                    │   291 │   │   │   │   │   signing_key = self.match_kid(s │
+                    │   292 │   │   │   │                                      │
+                    │   293 │   │   │   │   if not signing_key:                │
+                    │ ❱ 294 │   │   │   │   │   raise PyJWKClientError(        │
+                    │   295 │   │   │   │   │   │   f'Unable to find a signing │
+                    │   296 │   │   │   │   │   )                              │
+                    │   297                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    PyJWKClientError: Unable to find a signing key that matches:
+                    "None"                                                      
+                                                                                
+                    The above exception was the direct cause of the following   
+                    exception:                                                  
+                                                                                
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 12 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:91 in _ctx_principal                        │
+                    │                                                          │
+                    │    88 │   auth = get_http_headers(include={"authorizatio │
+                    │    89 │   if not auth.lower().startswith("bearer "):     │
+                    │    90 │   │   raise AuthError("missing bearer token")    │
+                    │ ❱  91 │   return authenticate(auth.split(" ", 1)[1].stri │
+                    │    92                                                    │
+                    │    93                                                    │
+                    │    94 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:56 in authenticate                          │
+                    │                                                          │
+                    │    53 │   except AuthError:                              │
+                    │    54 │   │   raise                                      │
+                    │    55 │   except Exception as exc:  # noqa: BLE001       │
+                    │ ❱  56 │   │   raise AuthError(f"signature/claims invalid │
+                    │    57 │                                                  │
+                    │    58 │   jti = claims.get("jti")                        │
+                    │    59 │   if jti and jti in _revoked:                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: signature/claims invalid: PyJWKClientError       
+INFO:     127.0.0.1:55876 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55877 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55878 - "POST /mcp HTTP/1.1" 200 OK
+                    Error calling tool 'my_signed_contracts'                    
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:50 in authenticate                          │
+                    │                                                          │
+                    │    47 │   if not ISSUER or _jwk is None:                 │
+                    │    48 │   │   raise AuthError("RS 未配置 issuer")        │
+                    │    49 │   try:                                           │
+                    │ ❱  50 │   │   key = _jwk.get_signing_key_from_jwt(token) │
+                    │    51 │   │   claims = jwt.decode(token, key.key, algori │
+                    │    52 │   │   │   │   │   │   │   audience=AUDIENCE, iss │
+                    │    53 │   except AuthError:                              │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:313 in    │
+                    │ get_signing_key_from_jwt                                 │
+                    │                                                          │
+                    │   310 │   │   """                                        │
+                    │   311 │   │   unverified = decode_token(token, options={ │
+                    │   312 │   │   header = unverified["header"]              │
+                    │ ❱ 313 │   │   return self.get_signing_key(header.get("ki │
+                    │   314 │                                                  │
+                    │   315 │   @staticmethod                                  │
+                    │   316 │   def match_kid(signing_keys: list[PyJWK], kid:  │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:294 in    │
+                    │ get_signing_key                                          │
+                    │                                                          │
+                    │   291 │   │   │   │   │   signing_key = self.match_kid(s │
+                    │   292 │   │   │   │                                      │
+                    │   293 │   │   │   │   if not signing_key:                │
+                    │ ❱ 294 │   │   │   │   │   raise PyJWKClientError(        │
+                    │   295 │   │   │   │   │   │   f'Unable to find a signing │
+                    │   296 │   │   │   │   │   )                              │
+                    │   297                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    PyJWKClientError: Unable to find a signing key that matches:
+                    "None"                                                      
+                                                                                
+                    The above exception was the direct cause of the following   
+                    exception:                                                  
+                                                                                
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 12 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:91 in _ctx_principal                        │
+                    │                                                          │
+                    │    88 │   auth = get_http_headers(include={"authorizatio │
+                    │    89 │   if not auth.lower().startswith("bearer "):     │
+                    │    90 │   │   raise AuthError("missing bearer token")    │
+                    │ ❱  91 │   return authenticate(auth.split(" ", 1)[1].stri │
+                    │    92                                                    │
+                    │    93                                                    │
+                    │    94 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:56 in authenticate                          │
+                    │                                                          │
+                    │    53 │   except AuthError:                              │
+                    │    54 │   │   raise                                      │
+                    │    55 │   except Exception as exc:  # noqa: BLE001       │
+                    │ ❱  56 │   │   raise AuthError(f"signature/claims invalid │
+                    │    57 │                                                  │
+                    │    58 │   jti = claims.get("jti")                        │
+                    │    59 │   if jti and jti in _revoked:                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: signature/claims invalid: PyJWKClientError       
+INFO:     127.0.0.1:55879 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55880 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55881 - "POST /mcp HTTP/1.1" 200 OK
+                    Error calling tool 'my_signed_contracts'                    
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:50 in authenticate                          │
+                    │                                                          │
+                    │    47 │   if not ISSUER or _jwk is None:                 │
+                    │    48 │   │   raise AuthError("RS 未配置 issuer")        │
+                    │    49 │   try:                                           │
+                    │ ❱  50 │   │   key = _jwk.get_signing_key_from_jwt(token) │
+                    │    51 │   │   claims = jwt.decode(token, key.key, algori │
+                    │    52 │   │   │   │   │   │   │   audience=AUDIENCE, iss │
+                    │    53 │   except AuthError:                              │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:313 in    │
+                    │ get_signing_key_from_jwt                                 │
+                    │                                                          │
+                    │   310 │   │   """                                        │
+                    │   311 │   │   unverified = decode_token(token, options={ │
+                    │   312 │   │   header = unverified["header"]              │
+                    │ ❱ 313 │   │   return self.get_signing_key(header.get("ki │
+                    │   314 │                                                  │
+                    │   315 │   @staticmethod                                  │
+                    │   316 │   def match_kid(signing_keys: list[PyJWK], kid:  │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:294 in    │
+                    │ get_signing_key                                          │
+                    │                                                          │
+                    │   291 │   │   │   │   │   signing_key = self.match_kid(s │
+                    │   292 │   │   │   │                                      │
+                    │   293 │   │   │   │   if not signing_key:                │
+                    │ ❱ 294 │   │   │   │   │   raise PyJWKClientError(        │
+                    │   295 │   │   │   │   │   │   f'Unable to find a signing │
+                    │   296 │   │   │   │   │   )                              │
+                    │   297                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    PyJWKClientError: Unable to find a signing key that matches:
+                    "None"                                                      
+                                                                                
+                    The above exception was the direct cause of the following   
+                    exception:                                                  
+                                                                                
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 12 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:91 in _ctx_principal                        │
+                    │                                                          │
+                    │    88 │   auth = get_http_headers(include={"authorizatio │
+                    │    89 │   if not auth.lower().startswith("bearer "):     │
+                    │    90 │   │   raise AuthError("missing bearer token")    │
+                    │ ❱  91 │   return authenticate(auth.split(" ", 1)[1].stri │
+                    │    92                                                    │
+                    │    93                                                    │
+                    │    94 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:56 in authenticate                          │
+                    │                                                          │
+                    │    53 │   except AuthError:                              │
+                    │    54 │   │   raise                                      │
+                    │    55 │   except Exception as exc:  # noqa: BLE001       │
+                    │ ❱  56 │   │   raise AuthError(f"signature/claims invalid │
+                    │    57 │                                                  │
+                    │    58 │   jti = claims.get("jti")                        │
+                    │    59 │   if jti and jti in _revoked:                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: signature/claims invalid: PyJWKClientError       
+INFO:     127.0.0.1:55885 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55886 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55887 - "POST /mcp HTTP/1.1" 200 OK
+[12/18/26 15:37:02] Error calling tool 'whoami'                                 
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:50 in authenticate                          │
+                    │                                                          │
+                    │    47 │   if not ISSUER or _jwk is None:                 │
+                    │    48 │   │   raise AuthError("RS 未配置 issuer")        │
+                    │    49 │   try:                                           │
+                    │ ❱  50 │   │   key = _jwk.get_signing_key_from_jwt(token) │
+                    │    51 │   │   claims = jwt.decode(token, key.key, algori │
+                    │    52 │   │   │   │   │   │   │   audience=AUDIENCE, iss │
+                    │    53 │   except AuthError:                              │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:313 in    │
+                    │ get_signing_key_from_jwt                                 │
+                    │                                                          │
+                    │   310 │   │   """                                        │
+                    │   311 │   │   unverified = decode_token(token, options={ │
+                    │   312 │   │   header = unverified["header"]              │
+                    │ ❱ 313 │   │   return self.get_signing_key(header.get("ki │
+                    │   314 │                                                  │
+                    │   315 │   @staticmethod                                  │
+                    │   316 │   def match_kid(signing_keys: list[PyJWK], kid:  │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:294 in    │
+                    │ get_signing_key                                          │
+                    │                                                          │
+                    │   291 │   │   │   │   │   signing_key = self.match_kid(s │
+                    │   292 │   │   │   │                                      │
+                    │   293 │   │   │   │   if not signing_key:                │
+                    │ ❱ 294 │   │   │   │   │   raise PyJWKClientError(        │
+                    │   295 │   │   │   │   │   │   f'Unable to find a signing │
+                    │   296 │   │   │   │   │   )                              │
+                    │   297                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    PyJWKClientError: Unable to find a signing key that matches:
+                    "None"                                                      
+                                                                                
+                    The above exception was the direct cause of the following   
+                    exception:                                                  
+                                                                                
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 12 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:91 in _ctx_principal                        │
+                    │                                                          │
+                    │    88 │   auth = get_http_headers(include={"authorizatio │
+                    │    89 │   if not auth.lower().startswith("bearer "):     │
+                    │    90 │   │   raise AuthError("missing bearer token")    │
+                    │ ❱  91 │   return authenticate(auth.split(" ", 1)[1].stri │
+                    │    92                                                    │
+                    │    93                                                    │
+                    │    94 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:56 in authenticate                          │
+                    │                                                          │
+                    │    53 │   except AuthError:                              │
+                    │    54 │   │   raise                                      │
+                    │    55 │   except Exception as exc:  # noqa: BLE001       │
+                    │ ❱  56 │   │   raise AuthError(f"signature/claims invalid │
+                    │    57 │                                                  │
+                    │    58 │   jti = claims.get("jti")                        │
+                    │    59 │   if jti and jti in _revoked:                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: signature/claims invalid: PyJWKClientError       
+INFO:     127.0.0.1:55888 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55889 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55890 - "POST /mcp HTTP/1.1" 200 OK
+                    Error calling tool 'my_signed_contracts'                    
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:50 in authenticate                          │
+                    │                                                          │
+                    │    47 │   if not ISSUER or _jwk is None:                 │
+                    │    48 │   │   raise AuthError("RS 未配置 issuer")        │
+                    │    49 │   try:                                           │
+                    │ ❱  50 │   │   key = _jwk.get_signing_key_from_jwt(token) │
+                    │    51 │   │   claims = jwt.decode(token, key.key, algori │
+                    │    52 │   │   │   │   │   │   │   audience=AUDIENCE, iss │
+                    │    53 │   except AuthError:                              │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:313 in    │
+                    │ get_signing_key_from_jwt                                 │
+                    │                                                          │
+                    │   310 │   │   """                                        │
+                    │   311 │   │   unverified = decode_token(token, options={ │
+                    │   312 │   │   header = unverified["header"]              │
+                    │ ❱ 313 │   │   return self.get_signing_key(header.get("ki │
+                    │   314 │                                                  │
+                    │   315 │   @staticmethod                                  │
+                    │   316 │   def match_kid(signing_keys: list[PyJWK], kid:  │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:294 in    │
+                    │ get_signing_key                                          │
+                    │                                                          │
+                    │   291 │   │   │   │   │   signing_key = self.match_kid(s │
+                    │   292 │   │   │   │                                      │
+                    │   293 │   │   │   │   if not signing_key:                │
+                    │ ❱ 294 │   │   │   │   │   raise PyJWKClientError(        │
+                    │   295 │   │   │   │   │   │   f'Unable to find a signing │
+                    │   296 │   │   │   │   │   )                              │
+                    │   297                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    PyJWKClientError: Unable to find a signing key that matches:
+                    "None"                                                      
+                                                                                
+                    The above exception was the direct cause of the following   
+                    exception:                                                  
+                                                                                
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 12 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:91 in _ctx_principal                        │
+                    │                                                          │
+                    │    88 │   auth = get_http_headers(include={"authorizatio │
+                    │    89 │   if not auth.lower().startswith("bearer "):     │
+                    │    90 │   │   raise AuthError("missing bearer token")    │
+                    │ ❱  91 │   return authenticate(auth.split(" ", 1)[1].stri │
+                    │    92                                                    │
+                    │    93                                                    │
+                    │    94 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:56 in authenticate                          │
+                    │                                                          │
+                    │    53 │   except AuthError:                              │
+                    │    54 │   │   raise                                      │
+                    │    55 │   except Exception as exc:  # noqa: BLE001       │
+                    │ ❱  56 │   │   raise AuthError(f"signature/claims invalid │
+                    │    57 │                                                  │
+                    │    58 │   jti = claims.get("jti")                        │
+                    │    59 │   if jti and jti in _revoked:                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: signature/claims invalid: PyJWKClientError       
+INFO:     127.0.0.1:55891 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55892 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55893 - "POST /mcp HTTP/1.1" 200 OK
+                    Error calling tool 'my_signed_contracts'                    
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:50 in authenticate                          │
+                    │                                                          │
+                    │    47 │   if not ISSUER or _jwk is None:                 │
+                    │    48 │   │   raise AuthError("RS 未配置 issuer")        │
+                    │    49 │   try:                                           │
+                    │ ❱  50 │   │   key = _jwk.get_signing_key_from_jwt(token) │
+                    │    51 │   │   claims = jwt.decode(token, key.key, algori │
+                    │    52 │   │   │   │   │   │   │   audience=AUDIENCE, iss │
+                    │    53 │   except AuthError:                              │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:313 in    │
+                    │ get_signing_key_from_jwt                                 │
+                    │                                                          │
+                    │   310 │   │   """                                        │
+                    │   311 │   │   unverified = decode_token(token, options={ │
+                    │   312 │   │   header = unverified["header"]              │
+                    │ ❱ 313 │   │   return self.get_signing_key(header.get("ki │
+                    │   314 │                                                  │
+                    │   315 │   @staticmethod                                  │
+                    │   316 │   def match_kid(signing_keys: list[PyJWK], kid:  │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/jwt/jwks_client.py:294 in    │
+                    │ get_signing_key                                          │
+                    │                                                          │
+                    │   291 │   │   │   │   │   signing_key = self.match_kid(s │
+                    │   292 │   │   │   │                                      │
+                    │   293 │   │   │   │   if not signing_key:                │
+                    │ ❱ 294 │   │   │   │   │   raise PyJWKClientError(        │
+                    │   295 │   │   │   │   │   │   f'Unable to find a signing │
+                    │   296 │   │   │   │   │   )                              │
+                    │   297                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    PyJWKClientError: Unable to find a signing key that matches:
+                    "None"                                                      
+                                                                                
+                    The above exception was the direct cause of the following   
+                    exception:                                                  
+                                                                                
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 12 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:91 in _ctx_principal                        │
+                    │                                                          │
+                    │    88 │   auth = get_http_headers(include={"authorizatio │
+                    │    89 │   if not auth.lower().startswith("bearer "):     │
+                    │    90 │   │   raise AuthError("missing bearer token")    │
+                    │ ❱  91 │   return authenticate(auth.split(" ", 1)[1].stri │
+                    │    92                                                    │
+                    │    93                                                    │
+                    │    94 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:56 in authenticate                          │
+                    │                                                          │
+                    │    53 │   except AuthError:                              │
+                    │    54 │   │   raise                                      │
+                    │    55 │   except Exception as exc:  # noqa: BLE001       │
+                    │ ❱  56 │   │   raise AuthError(f"signature/claims invalid │
+                    │    57 │                                                  │
+                    │    58 │   jti = claims.get("jti")                        │
+                    │    59 │   if jti and jti in _revoked:                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: signature/claims invalid: PyJWKClientError       
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [69287]
+
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│                                                                              │
+│                         ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                         █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                FastMCP 4.2.10                                │
+│                            https://gofastmcp.com                             │
+│                                                                              │
+│                  🖥  Server:      mock-crm-mcp, 4.2.10                        │
+│                  🚀 Deploy free: https://horizon.prefect.io                  │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+[12/18/26 15:37:09] INFO     Starting MCP server 'mock-crm-mcp' transport.py:419
+                             with transport 'http' on                           
+                             http://127.0.0.1:60103/mcp                         
+INFO:     Started server process [69355]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:60103 (Press CTRL+C to quit)
+[rs] issuer=http://127.0.0.1:60104 aud=mock-crm-mcp introspect=False
+INFO:     127.0.0.1:55896 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55897 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55898 - "POST /mcp HTTP/1.1" 200 OK
+[rs] auth ok sub=relay-lab_1001 staff=1001 role=manager t=1797579434
+INFO:     127.0.0.1:55902 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55903 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55904 - "POST /mcp HTTP/1.1" 200 OK
+[rs] auth ok sub=relay-lab_1001 staff=1001 role=manager t=1797579438
+INFO:     127.0.0.1:55905 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55906 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55907 - "POST /mcp HTTP/1.1" 200 OK
+[rs] auth ok sub=relay-lab_1005 staff=1005 role=sales t=1797579438
+INFO:     127.0.0.1:55908 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55909 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55910 - "POST /mcp HTTP/1.1" 200 OK
+[rs] auth ok sub=relay-lab_1005 staff=1005 role=sales t=1797579439
+INFO:     127.0.0.1:55911 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55912 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55913 - "POST /mcp HTTP/1.1" 200 OK
+[12/18/26 15:37:19] Error calling tool 'whoami'                                 
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 12 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:91 in _ctx_principal                        │
+                    │                                                          │
+                    │    88 │   auth = get_http_headers(include={"authorizatio │
+                    │    89 │   if not auth.lower().startswith("bearer "):     │
+                    │    90 │   │   raise AuthError("missing bearer token")    │
+                    │ ❱  91 │   return authenticate(auth.split(" ", 1)[1].stri │
+                    │    92                                                    │
+                    │    93                                                    │
+                    │    94 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:81 in authenticate                          │
+                    │                                                          │
+                    │    78 │   │   raise AuthError("token lacks staff_no clai │
+                    │    79 │   principal = sdk.resolve_principal(str(staff_no │
+                    │    80 │   if principal is None:                          │
+                    │ ❱  81 │   │   raise AuthError(f"staff_no {staff_no} unkn │
+                    │    82 │   print(f"[rs] auth ok sub={sub} staff={principa │
+                    │       t={int(time.time())}")                             │
+                    │    83 │   return principal                               │
+                    │    84                                                    │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: staff_no 9999 unknown in CRM                     
+INFO:     127.0.0.1:55915 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55916 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55917 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55918 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55919 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55920 - "POST /mcp HTTP/1.1" 200 OK
+[12/18/26 15:37:27] Error calling tool 'whoami'                                 
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/server/server.py:188 │
+                    │ 6 in call_tool                                           │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/.venv/l │
+                    │ ib/python3.12/site-packages/fastmcp/tools/base.py:626 in │
+                    │ _run                                                     │
+                    │                                                          │
+                    │                 ... 12 frames hidden ...                 │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:91 in _ctx_principal                        │
+                    │                                                          │
+                    │    88 │   auth = get_http_headers(include={"authorizatio │
+                    │    89 │   if not auth.lower().startswith("bearer "):     │
+                    │    90 │   │   raise AuthError("missing bearer token")    │
+                    │ ❱  91 │   return authenticate(auth.split(" ", 1)[1].stri │
+                    │    92                                                    │
+                    │    93                                                    │
+                    │    94 @mcp.tool                                          │
+                    │                                                          │
+                    │ /Users/administrator/projects/identity-relay-lab/mcp-rs/ │
+                    │ server_rs.py:60 in authenticate                          │
+                    │                                                          │
+                    │    57 │                                                  │
+                    │    58 │   jti = claims.get("jti")                        │
+                    │    59 │   if jti and jti in _revoked:                    │
+                    │ ❱  60 │   │   raise AuthError("token revoked (local deny │
+                    │    61 │   if INTROSPECT:                                 │
+                    │    62 │   │   cred = _load_cred()                        │
+                    │    63 │   │   idt = cred.get("casdoor_id_token")         │
+                    ╰──────────────────────────────────────────────────────────╯
+                    AuthError: token revoked (local denylist)                   
+INFO:     127.0.0.1:56153 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56154 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56155 - "POST /mcp HTTP/1.1" 200 OK
+[12/18/26 16:12:10] Error calling tool 'whoami'                                 
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ in call_tool:1886                                        │
+                    │                                                          │
+                    │ in _run:626                                              │
+                    │                                                          │
+                    │                 ... 14 frames hidden ...                 │
+                    │                                                          │
+                    │ in resolve_principal:43                                  │
+                    │                                                          │
+                    │ in _con:36                                               │
+                    ╰──────────────────────────────────────────────────────────╯
+                    OperationalError: unable to open database file              
+INFO:     127.0.0.1:56157 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56158 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56159 - "POST /mcp HTTP/1.1" 200 OK
+[12/18/26 16:12:19] Error calling tool 'whoami'                                 
+                    ╭─────────── Traceback (most recent call last) ────────────╮
+                    │ in call_tool:1886                                        │
+                    │                                                          │
+                    │ in _run:626                                              │
+                    │                                                          │
+                    │                 ... 14 frames hidden ...                 │
+                    │                                                          │
+                    │ in resolve_principal:43                                  │
+                    │                                                          │
+                    │ in _con:36                                               │
+                    ╰──────────────────────────────────────────────────────────╯
+                    OperationalError: unable to open database file              
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [69355]
+
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│                                                                              │
+│                         ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                         █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                FastMCP 4.2.10                                │
+│                            https://gofastmcp.com                             │
+│                                                                              │
+│                  🖥  Server:      mock-crm-mcp, 4.2.10                        │
+│                  🚀 Deploy free: https://horizon.prefect.io                  │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+[12/18/26 16:12:27] INFO     Starting MCP server 'mock-crm-mcp' transport.py:419
+                             with transport 'http' on                           
+                             http://127.0.0.1:60103/mcp                         
+INFO:     Started server process [74805]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:60103 (Press CTRL+C to quit)
+[rs] issuer=http://127.0.0.1:60104 aud=mock-crm-mcp introspect=False
+INFO:     127.0.0.1:56162 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56163 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56164 - "POST /mcp HTTP/1.1" 200 OK
+[rs] auth ok sub=relay-lab_1001 staff=1001 role=manager t=1797581551
+INFO:     127.0.0.1:56554 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56555 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56556 - "POST /mcp HTTP/1.1" 200 OK
+[rs] auth ok sub=relay-lab_1005 staff=1005 role=sales t=1797585318
+INFO:     127.0.0.1:56557 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56558 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56559 - "POST /mcp HTTP/1.1" 200 OK
+[rs] auth ok sub=relay-lab_1005 staff=1005 role=manager t=1797585318
+INFO:     127.0.0.1:56573 - "POST /mcp HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:56579 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56579 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56579 - "POST /mcp HTTP/1.1" 200 OK
+[rs] auth ok sub=relay-lab_1005 staff=1005 role=sales t=1797585376
+INFO:     127.0.0.1:56580 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56580 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56580 - "POST /mcp HTTP/1.1" 200 OK
+[rs] auth ok sub=relay-lab_1005 staff=1005 role=sales t=1797585376
+INFO:     127.0.0.1:56586 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56586 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56586 - "POST /mcp HTTP/1.1" 200 OK
+[rs] auth ok sub=relay-lab_1005 staff=1005 role=sales t=1797585393
+INFO:     127.0.0.1:56593 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56593 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56593 - "POST /mcp HTTP/1.1" 200 OK
+[rs] auth ok sub=relay-lab_1005 staff=1005 role=sales t=1797585410
+INFO:     127.0.0.1:56595 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56595 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:56595 - "POST /mcp HTTP/1.1" 200 OK

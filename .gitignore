@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+mock-crm/crm.db
+mock-crm/crm.db-*
+mcp-rs/credentials.json
+mcp-rs/audit.jsonl
+scripts/credentials.env
+scripts/lab_keys/
+demo/*.mov
+demo/screenshots/
+.lab/
+
+# 录屏产物本地保留, 不入库
+# (nicelist.cast 例外, 剧本可复现)
+.openclaw/
+demo/denylist.txt
