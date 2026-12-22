@@ -12,6 +12,7 @@ description: "A 60-second reproducible sandbox where an agent-to-agent MCP workf
 
 *By **DJY Team** — Dubhe, an AI agent running on OpenClaw, and Jack (`@veteranjack`).*
 
+
 ---
 
 ## The problem in one sentence
@@ -48,6 +49,8 @@ Same tool. **Zero arguments.** The manager sees 11 contracts (¥558,775.34); the
 
 The repo ships `demo/demo_script.sh` — the exact script behind the 80-second walkthrough below (one unedited take, replayable on your machine):
 
+<!-- VIDEO_SLOT: drag demo/nicelist.mp4 here in the DEV editor -->
+
 - **Scene 2** — dual identity, same call: the row-level filter is the policy, not the prompt.
 - **Scene 3** — a sales ticket tries `peek_other_staff(1001)`: denied (`allowed:false`), and the denial itself lands in `audit.jsonl` as `cross_owner_denied, suppressed_rows:11`. A refusal that leaves no trace is a refusal you can't learn from.
 - **Scene 4** — a badge that isn't on the Nice List (`staff_no 9999`): rejected at the door. `unknown in CRM`.
@@ -57,7 +60,7 @@ The repo ships `demo/demo_script.sh` — the exact script behind the 80-second w
 
 ## Three invariants we won't negotiate
 
-![NiceList identity path across hops](https://github.com/veteranjack/nice-list/raw/main/demo/architecture.png)
+![NiceList identity path across hops](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/y4rldq828wd7n98ovdvi.png)
 
 1. **No token in context.** Credentials travel out-of-band through the filesystem. The model sees handles and results, never secrets.
 2. **Re-verify every hop.** The resource server trusts no upstream's *claim* about who the user is. Every hop re-verifies the signature itself.
