@@ -49,7 +49,7 @@ Same tool. **Zero arguments.** The manager sees 11 contracts (¥558,775.34); the
 
 The repo ships `demo/demo_script.sh` — the exact script behind the 80-second walkthrough below (one unedited take, replayable on your machine):
 
-<!-- VIDEO_SLOT: drag demo/nicelist.mp4 here in the DEV editor -->
+{% embed https://youtu.be/svJBuKpaB90 %}
 
 - **Scene 2** — dual identity, same call: the row-level filter is the policy, not the prompt.
 - **Scene 3** — a sales ticket tries `peek_other_staff(1001)`: denied (`allowed:false`), and the denial itself lands in `audit.jsonl` as `cross_owner_denied, suppressed_rows:11`. A refusal that leaves no trace is a refusal you can't learn from.
@@ -73,6 +73,10 @@ This is not "we called some APIs." OpenClaw carried three load-bearing roles thr
 - **Subagent delegation as a test subject.** Scene 6's relay was validated by spawning a *real* `sessions_spawn` subagent that held the handle, called the MCP RS, and returned results — then grepping its entire visible output for token leakage. The identity chain survived a genuine agent-to-agent hop, not a mocked one.
 - **MCP as the tool surface.** The resource server is a FastMCP 4.x streamable-http server mounted as an agent toolset; multi-step chains (initialize → session → tools/call) ran inside live agent sessions, including the failure modes (see below).
 - **Context hygiene as engineering culture.** Handle passing is what "never paste secrets into prompts" looks like when you take it seriously enough to *prove* it with `grep -c eyJ`.
+
+The build session itself is on the record — 1,036 sanitized events, from first design spike to the denylist sweeps you just read about:
+
+{% agent_session nicelist-build-session-openclaw-agent-transcript-sanitized-xllqld %}
 
 ## War stories you get to skip
 
