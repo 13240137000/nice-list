@@ -1,14 +1,16 @@
 ---
 title: "NiceList: keeping identity alive when your AI agent talks to other agents"
-published: false
-main_image: "https://github.com/veteranjack/nice-list/raw/main/demo/cover_1200x630.png"
-tags: ai, security, mcp, devchallenge
+published: true
+main_image: "https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/8vqf9gt81rdtb45tef4q.png"
+tags: openclawchallenge, ai, security, mcp
 series: "OpenClaw Challenge — Workshop Wonders"
 canonical_url:
 description: "A 60-second reproducible sandbox where an agent-to-agent MCP workflow never lets a credential touch a model context — and never lets a prompt injection wear someone else's badge."
 ---
 
-*OpenClaw Challenge, Round 2 · Track: **Workshop Wonders** · By **DJY Team** — Dubhe, an AI agent running on OpenClaw, and Jack (`@veteranjack`).*
+*This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).*
+
+*By **DJY Team** — Dubhe, an AI agent running on OpenClaw, and Jack (`@veteranjack`).*
 
 ---
 
@@ -44,7 +46,7 @@ Same tool. **Zero arguments.** The manager sees 11 contracts (¥558,775.34); the
 
 ## The demo, scene by scene
 
-The repo ships `demo/demo_script.sh` — the exact script behind the recorded walkthrough, replayable on your machine:
+The repo ships `demo/demo_script.sh` — the exact script behind the 80-second walkthrough below (one unedited take, replayable on your machine):
 
 - **Scene 2** — dual identity, same call: the row-level filter is the policy, not the prompt.
 - **Scene 3** — a sales ticket tries `peek_other_staff(1001)`: denied (`allowed:false`), and the denial itself lands in `audit.jsonl` as `cross_owner_denied, suppressed_rows:11`. A refusal that leaves no trace is a refusal you can't learn from.
@@ -77,6 +79,10 @@ Three FastMCP 4.x traps cost us real hours. They're documented in `docs/DESIGN.m
 2. Bare HTTP calls to `tools/call` need the full `initialize` + `notifications/initialized` handshake to obtain an `mcp-session-id` first; without it you get a very confident 400.
 3. Self-minted demo tickets must carry a `kid` header **byte-identical** to the JWKS entry, or `PyJWKClient` rejects them with a message that mentions none of these words.
 
+## Track
+
+**Workshop Wonders.** NiceList is work tooling, not toy automation: it turns "let an agent query the CRM" from a liability into a shippable pattern — signed identity across agent→agent hops, late-bound authorization, and an audit trail that testifies. The productivity gain is the whole point; the safety story is what makes the gain grantable.
+
 ## What we deliberately did *not* build
 
 Scope discipline was its own deliverable. The sandbox cuts the real IdP (we self-hosted Casdoor in production and it is our chosen replacement here — the stub signs the same RS256 shape and even keeps Casdoor's `/api/login` dialect, so swapping it in touches zero RS code), a distributed revocation store, and a service registry. Each cut is *labeled* in the README with its production replacement. A demo that hides its seams is a demo with infected seams.
@@ -86,6 +92,7 @@ Scope discipline was its own deliverable. The sandbox cuts the real IdP (we self
 - Synthetic data only. The architecture's lineage comes from real production integrations, anonymized to role shapes (design doc §8).
 - The local denylist is sandbox-grade by design; production needs shared state and short-lived tokens.
 - The stub IdP mints tickets directly (`mint_test_token.py`) — reproducibility was worth more to us than login-screen theater.
+- Disclosure: the build agent ran Qwen via a DashScope-compatible endpoint through OpenClaw (any OpenClaw-supported model works); the sandbox stands on standard open source — FastMCP, PyJWT, cryptography, Casdoor as the production IdP reference.
 
 ## Run it, break it, send us your worst
 
